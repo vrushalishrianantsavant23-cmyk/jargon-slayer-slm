@@ -1,0 +1,33 @@
+Checked 150 synthetic rows: 0 with problems.
+
+15 random rows to eyeball:
+  '1 thaan poly cotton greay chahiye 🙏'
+     {"item": "poly cotton", "quantity": 1, "unit": "rolls", "color": "grey", "intent": "order"}
+  'crepe navy blue 2.5 kg dispatch kar dena please pls'
+     {"item": "crepe", "quantity": 2.5, "unit": "kg", "color": "navy blue", "intent": "order"}
+  'sir jorjet stock mein hai kya'
+     {"item": "georgette", "quantity": null, "unit": null, "color": null, "intent": "availability"}
+  'ji red corduroy available hai? plz'
+     {"item": "corduroy", "quantity": null, "unit": null, "color": "red", "intent": "availability"}
+  'boss velvet 1200mtrs dispatch kar dena please'
+     {"item": "velvet", "quantity": 1200, "unit": "m", "color": null, "intent": "order"}
+  'hello bhai 10 piece crepe redd chahiye aaj hi ??'
+     {"item": "crepe", "quantity": 10, "unit": "pcs", "color": "red", "intent": "order"}
+  'boss rayon gulabi ka rate kya hai 12 pcs ke liye ??'
+     {"item": "rayon", "quantity": 12, "unit": "pcs", "color": "pink", "intent": "price_check"}
+  '300 m nylon peela chahiye ??'
+     {"item": "nylon", "quantity": 300, "unit": "m", "color": "yellow", "intent": "order"}
+  'Boss cotton 24nag dispatch kar dena please 🙏'
+     {"item": "cotton", "quantity": 24, "unit": "pcs", "color": null, "intent": "order"}
+  'bhaiya poli cotton white ka rate kya hai 24pcs ke liye plz'
+     {"item": "poly cotton", "quantity": 24, "unit": "pcs", "color": "white", "intent": "price_check"}
+  'ji corduroy orenge ka bhav batao 1 rolls'
+     {"item": "corduroy", "quantity": 1, "unit": "rolls", "color": "orange", "intent": "price_check"}
+  'sir georgete 10 thaan dispatch kar dena plase'
+     {"item": "georgette", "quantity": 10, "unit": "rolls", "color": null, "intent": "order"}
+  'ji raion ka rate kya hai 🙏'
+     {"item": "rayon", "quantity": null, "unit": null, "color": null, "intent": "price_check"}
+  'boss 1roll georget bhej do urgent ??'
+     {"item": "georgette", "quantity": 1, "unit": "rolls", "color": null, "intent": "order"}
+  '24 pieces poly cotton green bhej do 🙏'
+     {"item": "poly cotton", "quantity": 24, "unit": "pcs", "color": "green", "intent": "order"}

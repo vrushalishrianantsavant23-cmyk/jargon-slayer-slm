@@ -1,0 +1,4 @@
+# Colab already ships torch. These are the extra libraries (versions actually used are logged in the README).
+transformers>=4.44
+peft>=0.12
+accelerate>=0.33

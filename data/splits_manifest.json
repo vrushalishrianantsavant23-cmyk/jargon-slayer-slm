@@ -1,0 +1,46 @@
+{
+  "train": 180,
+  "test": 20,
+  "train_hand": 30,
+  "train_synthetic": 150,
+  "train_families": [
+    "F1",
+    "F10",
+    "F14",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8",
+    "F9"
+  ],
+  "test_families": [
+    "F11",
+    "F12",
+    "F13",
+    "F7"
+  ],
+  "test_ids": [
+    "msg_006",
+    "msg_012",
+    "msg_019",
+    "msg_027",
+    "msg_035",
+    "msg_058",
+    "msg_062",
+    "msg_101",
+    "msg_108",
+    "msg_109",
+    "msg_121",
+    "msg_124",
+    "msg_141",
+    "msg_148",
+    "msg_155",
+    "msg_161",
+    "msg_162",
+    "msg_168",
+    "msg_195",
+    "msg_197"
+  ]
+}

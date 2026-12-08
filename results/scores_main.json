@@ -1,0 +1,600 @@
+[
+  {
+    "file": "results/predictions_base_main.jsonl",
+    "n": 20,
+    "correct": 8,
+    "exact_match_pct": 40.0,
+    "per_field_pct": {
+      "item": 75.0,
+      "quantity": 100.0,
+      "unit": 75.0,
+      "color": 75.0,
+      "intent": 85.0
+    },
+    "outcomes": {
+      "ok": 8,
+      "wrong_value": 12
+    },
+    "details": [
+      {
+        "id": "msg_006",
+        "message": "hello bhai 50 kg rayon maroon kitne ka padega",
+        "gold": {
+          "item": "rayon",
+          "quantity": 50,
+          "unit": "kg",
+          "color": "maroon",
+          "intent": "price_check"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"rayon\",\n  \"quantity\": 50,\n  \"unit\": \"kg\",\n  \"color\": \"maroon\",\n  \"intent\": \"price_check\"\n}\n```",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_012",
+        "message": "boss oder karna hai - nylon, 300m ??",
+        "gold": {
+          "item": "nylon",
+          "quantity": 300,
+          "unit": "m",
+          "color": null,
+          "intent": "order"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"nylon\",\n  \"quantity\": 300,\n  \"unit\": \"m\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_019",
+        "message": "boss kya crepe ready hai narangi mein",
+        "gold": {
+          "item": "crepe",
+          "quantity": null,
+          "unit": null,
+          "color": "orange",
+          "intent": "availability"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"crepe\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"availability\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_027",
+        "message": "bhaiya order kana hai - silk, orange pls",
+        "gold": {
+          "item": "silk",
+          "quantity": null,
+          "unit": null,
+          "color": "orange",
+          "intent": "order"
+        },
+        "raw_output": "{\n  \"item\": \"silk\",\n  \"quantity\": null,\n  \"unit\": \"pcs\",\n  \"color\": \"orange\",\n  \"intent\": \"order\"\n}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_035",
+        "message": "hello bhai kya crape ready hai blck mein",
+        "gold": {
+          "item": "crepe",
+          "quantity": null,
+          "unit": null,
+          "color": "black",
+          "intent": "availability"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"crape\",\n  \"quantity\": null,\n  \"unit\": \"pcs\",\n  \"color\": \"black\",\n  \"intent\": \"availability\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_058",
+        "message": "boss odrer kanra hai - poly ester, redd, 24pcs ??",
+        "gold": {
+          "item": "polyester",
+          "quantity": 24,
+          "unit": "pcs",
+          "color": "red",
+          "intent": "order"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"polyester\",\n  \"quantity\": 24,\n  \"unit\": \"pcs\",\n  \"color\": \"redd\",\n  \"intent\": \"order\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_062",
+        "message": "ji jorjet black kitne ka padega ??",
+        "gold": {
+          "item": "georgette",
+          "quantity": null,
+          "unit": null,
+          "color": "black",
+          "intent": "price_check"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"black\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": \"black\",\n  \"intent\": \"price_check\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_101",
+        "message": "ji transport ka number do",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\n  \"item\": null,\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\"\n}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_108",
+        "message": "hello bhai kya georget raedy hai red mein plz",
+        "gold": {
+          "item": "georgette",
+          "quantity": null,
+          "unit": null,
+          "color": "red",
+          "intent": "availability"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"georget\",\n  \"quantity\": null,\n  \"unit\": \"pcs\",\n  \"color\": \"red\",\n  \"intent\": \"order\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_109",
+        "message": "order karna hai - poly cotton, gray, 24",
+        "gold": {
+          "item": "poly cotton",
+          "quantity": 24,
+          "unit": null,
+          "color": "grey",
+          "intent": "order"
+        },
+        "raw_output": "{\n  \"item\": \"poly cotton\",\n  \"quantity\": 24,\n  \"unit\": \"pcs\",\n  \"color\": \"gray\",\n  \"intent\": \"order\"\n}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_121",
+        "message": "BHAI BILL KA PHOTO BHEJ DENA ??",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\n  \"item\": null,\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\"\n}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_124",
+        "message": "ji 300 metre denam pinkk kitne ka paega 🙏",
+        "gold": {
+          "item": "denim",
+          "quantity": 300,
+          "unit": "m",
+          "color": "pink",
+          "intent": "price_check"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"denim\",\n  \"quantity\": 300,\n  \"unit\": \"m\",\n  \"color\": \"pink\",\n  \"intent\": \"price_check\"\n}\n```",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_141",
+        "message": "hello bhai order krna hai - sillk, 24 pcs pls",
+        "gold": {
+          "item": "silk",
+          "quantity": 24,
+          "unit": "pcs",
+          "color": null,
+          "intent": "order"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"silk\",\n  \"quantity\": 24,\n  \"unit\": \"pcs\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_148",
+        "message": "bhaiya kya velvet raedy hai bluee mein 50kg 🙏",
+        "gold": {
+          "item": "velvet",
+          "quantity": 50,
+          "unit": "kg",
+          "color": "blue",
+          "intent": "availability"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"velvet\",\n  \"quantity\": 50,\n  \"unit\": \"kg\",\n  \"color\": \"blue\",\n  \"intent\": \"availability\"\n}\n```",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_155",
+        "message": "10 roll viscos kitne ka paedga 🙏",
+        "gold": {
+          "item": "viscose",
+          "quantity": 10,
+          "unit": "rolls",
+          "color": null,
+          "intent": "price_check"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"visco\",\n  \"quantity\": 10,\n  \"unit\": \"rolls\",\n  \"color\": null,\n  \"intent\": \"price_check\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_161",
+        "message": "boss order karna hai - velwet, laal, 5 roll plz",
+        "gold": {
+          "item": "velvet",
+          "quantity": 5,
+          "unit": "rolls",
+          "color": "red",
+          "intent": "order"
+        },
+        "raw_output": "```json\n{\n  \"item\": \"velwet\",\n  \"quantity\": 5,\n  \"unit\": \"rolls\",\n  \"color\": \"laal\",\n  \"intent\": \"order\"\n}\n```",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_162",
+        "message": "boss transport ka number do",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\n  \"item\": null,\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\"\n}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_168",
+        "message": "BHAI 5 THAN LINEN KITNE KA PADEGA",
+        "gold": {
+          "item": "linen",
+          "quantity": 5,
+          "unit": null,
+          "color": null,
+          "intent": "price_check"
+        },
+        "raw_output": "{\n  \"item\": \"linen\",\n  \"quantity\": 5,\n  \"unit\": \"rolls\",\n  \"color\": null,\n  \"intent\": \"order\"\n}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_195",
+        "message": "bhai godown kitne baje tak khula hai",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\n  \"item\": null,\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"availability\"\n}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_197",
+        "message": "kya cotton rady hai blck mein 24 pcs",
+        "gold": {
+          "item": "cotton",
+          "quantity": 24,
+          "unit": "pcs",
+          "color": "black",
+          "intent": "availability"
+        },
+        "raw_output": "{\n  \"item\": \"cotton\",\n  \"quantity\": 24,\n  \"unit\": \"pcs\",\n  \"color\": null,\n  \"intent\": \"availability\"\n}",
+        "correct": false,
+        "reason": "wrong_value"
+      }
+    ]
+  },
+  {
+    "file": "results/predictions_adapted_main.jsonl",
+    "n": 20,
+    "correct": 15,
+    "exact_match_pct": 75.0,
+    "per_field_pct": {
+      "item": 100.0,
+      "quantity": 100.0,
+      "unit": 95.0,
+      "color": 95.0,
+      "intent": 80.0
+    },
+    "outcomes": {
+      "wrong_value": 5,
+      "ok": 15
+    },
+    "details": [
+      {
+        "id": "msg_006",
+        "message": "hello bhai 50 kg rayon maroon kitne ka padega",
+        "gold": {
+          "item": "rayon",
+          "quantity": 50,
+          "unit": "kg",
+          "color": "maroon",
+          "intent": "price_check"
+        },
+        "raw_output": "{\"item\": \"rayon\", \"quantity\": 50, \"unit\": \"kg\", \"color\": \"maroon\", \"intent\": \"order\"}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_012",
+        "message": "boss oder karna hai - nylon, 300m ??",
+        "gold": {
+          "item": "nylon",
+          "quantity": 300,
+          "unit": "m",
+          "color": null,
+          "intent": "order"
+        },
+        "raw_output": "{\"item\": \"nylon\", \"quantity\": 300, \"unit\": \"m\", \"color\": null, \"intent\": \"order\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_019",
+        "message": "boss kya crepe ready hai narangi mein",
+        "gold": {
+          "item": "crepe",
+          "quantity": null,
+          "unit": null,
+          "color": "orange",
+          "intent": "availability"
+        },
+        "raw_output": "{\"item\": \"crepe\", \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"availability\"}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_027",
+        "message": "bhaiya order kana hai - silk, orange pls",
+        "gold": {
+          "item": "silk",
+          "quantity": null,
+          "unit": null,
+          "color": "orange",
+          "intent": "order"
+        },
+        "raw_output": "{\"item\": \"silk\", \"quantity\": null, \"unit\": null, \"color\": \"orange\", \"intent\": \"order\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_035",
+        "message": "hello bhai kya crape ready hai blck mein",
+        "gold": {
+          "item": "crepe",
+          "quantity": null,
+          "unit": null,
+          "color": "black",
+          "intent": "availability"
+        },
+        "raw_output": "{\"item\": \"crepe\", \"quantity\": null, \"unit\": null, \"color\": \"black\", \"intent\": \"availability\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_058",
+        "message": "boss odrer kanra hai - poly ester, redd, 24pcs ??",
+        "gold": {
+          "item": "polyester",
+          "quantity": 24,
+          "unit": "pcs",
+          "color": "red",
+          "intent": "order"
+        },
+        "raw_output": "{\"item\": \"polyester\", \"quantity\": 24, \"unit\": \"pcs\", \"color\": \"red\", \"intent\": \"order\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_062",
+        "message": "ji jorjet black kitne ka padega ??",
+        "gold": {
+          "item": "georgette",
+          "quantity": null,
+          "unit": null,
+          "color": "black",
+          "intent": "price_check"
+        },
+        "raw_output": "{\"item\": \"georgette\", \"quantity\": null, \"unit\": null, \"color\": \"black\", \"intent\": \"price_check\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_101",
+        "message": "ji transport ka number do",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\"item\": null, \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"other\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_108",
+        "message": "hello bhai kya georget raedy hai red mein plz",
+        "gold": {
+          "item": "georgette",
+          "quantity": null,
+          "unit": null,
+          "color": "red",
+          "intent": "availability"
+        },
+        "raw_output": "{\"item\": \"georgette\", \"quantity\": null, \"unit\": null, \"color\": \"red\", \"intent\": \"availability\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_109",
+        "message": "order karna hai - poly cotton, gray, 24",
+        "gold": {
+          "item": "poly cotton",
+          "quantity": 24,
+          "unit": null,
+          "color": "grey",
+          "intent": "order"
+        },
+        "raw_output": "{\"item\": \"poly cotton\", \"quantity\": 24, \"unit\": null, \"color\": \"grey\", \"intent\": \"order\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_121",
+        "message": "BHAI BILL KA PHOTO BHEJ DENA ??",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\"item\": null, \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"other\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_124",
+        "message": "ji 300 metre denam pinkk kitne ka paega 🙏",
+        "gold": {
+          "item": "denim",
+          "quantity": 300,
+          "unit": "m",
+          "color": "pink",
+          "intent": "price_check"
+        },
+        "raw_output": "{\"item\": \"denim\", \"quantity\": 300, \"unit\": \"m\", \"color\": \"pink\", \"intent\": \"order\"}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_141",
+        "message": "hello bhai order krna hai - sillk, 24 pcs pls",
+        "gold": {
+          "item": "silk",
+          "quantity": 24,
+          "unit": "pcs",
+          "color": null,
+          "intent": "order"
+        },
+        "raw_output": "{\"item\": \"silk\", \"quantity\": 24, \"unit\": \"pcs\", \"color\": null, \"intent\": \"order\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_148",
+        "message": "bhaiya kya velvet raedy hai bluee mein 50kg 🙏",
+        "gold": {
+          "item": "velvet",
+          "quantity": 50,
+          "unit": "kg",
+          "color": "blue",
+          "intent": "availability"
+        },
+        "raw_output": "{\"item\": \"velvet\", \"quantity\": 50, \"unit\": \"kg\", \"color\": \"blue\", \"intent\": \"availability\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_155",
+        "message": "10 roll viscos kitne ka paedga 🙏",
+        "gold": {
+          "item": "viscose",
+          "quantity": 10,
+          "unit": "rolls",
+          "color": null,
+          "intent": "price_check"
+        },
+        "raw_output": "{\"item\": \"viscose\", \"quantity\": 10, \"unit\": \"rolls\", \"color\": null, \"intent\": \"order\"}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_161",
+        "message": "boss order karna hai - velwet, laal, 5 roll plz",
+        "gold": {
+          "item": "velvet",
+          "quantity": 5,
+          "unit": "rolls",
+          "color": "red",
+          "intent": "order"
+        },
+        "raw_output": "{\"item\": \"velvet\", \"quantity\": 5, \"unit\": \"rolls\", \"color\": \"red\", \"intent\": \"order\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_162",
+        "message": "boss transport ka number do",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\"item\": null, \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"other\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_168",
+        "message": "BHAI 5 THAN LINEN KITNE KA PADEGA",
+        "gold": {
+          "item": "linen",
+          "quantity": 5,
+          "unit": null,
+          "color": null,
+          "intent": "price_check"
+        },
+        "raw_output": "{\"item\": \"linen\", \"quantity\": 5, \"unit\": \"rolls\", \"color\": null, \"intent\": \"order\"}",
+        "correct": false,
+        "reason": "wrong_value"
+      },
+      {
+        "id": "msg_195",
+        "message": "bhai godown kitne baje tak khula hai",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "raw_output": "{\"item\": null, \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"other\"}",
+        "correct": true,
+        "reason": "ok"
+      },
+      {
+        "id": "msg_197",
+        "message": "kya cotton rady hai blck mein 24 pcs",
+        "gold": {
+          "item": "cotton",
+          "quantity": 24,
+          "unit": "pcs",
+          "color": "black",
+          "intent": "availability"
+        },
+        "raw_output": "{\"item\": \"cotton\", \"quantity\": 24, \"unit\": \"pcs\", \"color\": \"black\", \"intent\": \"availability\"}",
+        "correct": true,
+        "reason": "ok"
+      }
+    ]
+  }
+]

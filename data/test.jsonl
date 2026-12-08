@@ -1,0 +1,20 @@
+{"id": "msg_006", "message": "hello bhai 50 kg rayon maroon kitne ka padega", "label": {"item": "rayon", "quantity": 50, "unit": "kg", "color": "maroon", "intent": "price_check"}, "source": "hand"}
+{"id": "msg_012", "message": "boss oder karna hai - nylon, 300m ??", "label": {"item": "nylon", "quantity": 300, "unit": "m", "color": null, "intent": "order"}, "source": "hand"}
+{"id": "msg_019", "message": "boss kya crepe ready hai narangi mein", "label": {"item": "crepe", "quantity": null, "unit": null, "color": "orange", "intent": "availability"}, "source": "hand"}
+{"id": "msg_027", "message": "bhaiya order kana hai - silk, orange pls", "label": {"item": "silk", "quantity": null, "unit": null, "color": "orange", "intent": "order"}, "source": "hand"}
+{"id": "msg_035", "message": "hello bhai kya crape ready hai blck mein", "label": {"item": "crepe", "quantity": null, "unit": null, "color": "black", "intent": "availability"}, "source": "hand"}
+{"id": "msg_058", "message": "boss odrer kanra hai - poly ester, redd, 24pcs ??", "label": {"item": "polyester", "quantity": 24, "unit": "pcs", "color": "red", "intent": "order"}, "source": "hand"}
+{"id": "msg_062", "message": "ji jorjet black kitne ka padega ??", "label": {"item": "georgette", "quantity": null, "unit": null, "color": "black", "intent": "price_check"}, "source": "hand"}
+{"id": "msg_101", "message": "ji transport ka number do", "label": {"item": null, "quantity": null, "unit": null, "color": null, "intent": "other"}, "source": "hand"}
+{"id": "msg_108", "message": "hello bhai kya georget raedy hai red mein plz", "label": {"item": "georgette", "quantity": null, "unit": null, "color": "red", "intent": "availability"}, "source": "hand"}
+{"id": "msg_109", "message": "order karna hai - poly cotton, gray, 24", "label": {"item": "poly cotton", "quantity": 24, "unit": null, "color": "grey", "intent": "order"}, "source": "hand"}
+{"id": "msg_121", "message": "BHAI BILL KA PHOTO BHEJ DENA ??", "label": {"item": null, "quantity": null, "unit": null, "color": null, "intent": "other"}, "source": "hand"}
+{"id": "msg_124", "message": "ji 300 metre denam pinkk kitne ka paega 🙏", "label": {"item": "denim", "quantity": 300, "unit": "m", "color": "pink", "intent": "price_check"}, "source": "hand"}
+{"id": "msg_141", "message": "hello bhai order krna hai - sillk, 24 pcs pls", "label": {"item": "silk", "quantity": 24, "unit": "pcs", "color": null, "intent": "order"}, "source": "hand"}
+{"id": "msg_148", "message": "bhaiya kya velvet raedy hai bluee mein 50kg 🙏", "label": {"item": "velvet", "quantity": 50, "unit": "kg", "color": "blue", "intent": "availability"}, "source": "hand"}
+{"id": "msg_155", "message": "10 roll viscos kitne ka paedga 🙏", "label": {"item": "viscose", "quantity": 10, "unit": "rolls", "color": null, "intent": "price_check"}, "source": "hand"}
+{"id": "msg_161", "message": "boss order karna hai - velwet, laal, 5 roll plz", "label": {"item": "velvet", "quantity": 5, "unit": "rolls", "color": "red", "intent": "order"}, "source": "hand"}
+{"id": "msg_162", "message": "boss transport ka number do", "label": {"item": null, "quantity": null, "unit": null, "color": null, "intent": "other"}, "source": "hand"}
+{"id": "msg_168", "message": "BHAI 5 THAN LINEN KITNE KA PADEGA", "label": {"item": "linen", "quantity": 5, "unit": null, "color": null, "intent": "price_check"}, "source": "hand"}
+{"id": "msg_195", "message": "bhai godown kitne baje tak khula hai", "label": {"item": null, "quantity": null, "unit": null, "color": null, "intent": "other"}, "source": "hand"}
+{"id": "msg_197", "message": "kya cotton rady hai blck mein 24 pcs", "label": {"item": "cotton", "quantity": 24, "unit": "pcs", "color": "black", "intent": "availability"}, "source": "hand"}

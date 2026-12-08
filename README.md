@@ -1,84 +1,199 @@
 # Jargon Slayer SLM
 
-Can a small open model (Qwen2.5-1.5B-Instruct + LoRA) turn a noisy Hinglish WhatsApp message from a textile distributor's customer into a reliable JSON record?
+**A parameter-efficient fine-tuning experiment for converting noisy Hinglish textile-business WhatsApp messages into structured JSON.**
 
-> Everything marked **[[FILL]]** is for me to complete from my real runs. Nothing in this README is a placeholder result.
+## 1. Problem
 
-**Result (20 unseen test messages, exact match):** base **[[FILL]]%** vs LoRA-adapted **[[FILL]]%** -> [[one-sentence conclusion]].
-Raw outputs: [`results/predictions_base.jsonl`](results/predictions_base.jsonl), [`results/predictions_adapted.jsonl`](results/predictions_adapted.jsonl). Scores: [`results/scores.json`](results/scores.json).
+Textile-business messages often contain informal Hinglish, spelling variations, abbreviations and mixed units. This project tests whether a small instruction-tuned language model can convert such messages into a consistent JSON schema.
 
----
+**Example**
 
-## Research & Experimentation Log
+Input:
+`bhai 500 m blue poly cotton ka rate btao`
 
-### 1. GPU & stack
-- GPU actually used: **Tesla T4, 15360 MiB** (free Colab). Driver 580.82.07, CUDA 13.0, run on 8 Dec 2026.
-- Libraries: Python [[FILL]], torch [[FILL]], transformers [[FILL]], peft [[FILL]], accelerate [[FILL]] (copied from cell 1 of [`notebooks/colab_run.ipynb`](notebooks/colab_run.ipynb)).
-- Precision: base weights fp16, LoRA weights trained in fp32 with fp16 mixed precision (a T4 has no bf16).
-
-### 2. Dataset
-- **200 synthetic Hinglish messages**, made by [`src/make_data.py`](src/make_data.py) (seed 42) from **14 template families**. Variation: Hinglish words (neela = blue), spelling typos in fabric/colour/filler words, units (`m, mtr, meter, kg, kilo, pcs, nag, roll, than`), missing fields, prefixes (`bhai`, `sir`), emoji, casing, and 4 intents.
-- **No LLM wrote the messages or labels.** They come from my templates, so the generator label is known by construction. I still checked them: [`src/check_labels.py`](src/check_labels.py) confirms every non-null value is visible in the message and every null field is truly absent -> [`results/label_check.txt`](results/label_check.txt) ([[FILL: N]] problems found out of 150) and I read 15 random rows myself.
-- **Hand labels: 50.** I labelled 50 messages myself in [`data/handlabel_todo.csv`](data/handlabel_todo.csv) before looking at the generator's labels. 20 of them are the **test set**; 30 go into training. My labels differed from the generator on **[[FILL: N]]** messages; what I found: [[FILL]].
-- **Split** ([`data/splits_manifest.json`](data/splits_manifest.json)): 180 train (30 hand + 150 synthetic) / 20 test. Test uses 4 template families (F7, F11, F12, F13) that **never appear in training**, so the test measures new phrasings, not memorised templates. `build_splits.py` asserts there is no family overlap. The test set was never used to choose any hyperparameter. **[[FILL: say honestly if this stays true]]**
-- Known limit: test messages come from the same generator "style" as training, so this measures generalisation to unseen templates, not to real customers.
-
-### Schema (used for every label)
+Expected output:
 ```json
-{"item": "poly cotton", "quantity": 500, "unit": "m", "color": "blue", "intent": "price_check"}
+{
+  "item": "poly cotton",
+  "quantity": 500,
+  "unit": "m",
+  "color": "blue",
+  "intent": "price_check"
+}
 ```
-- All 5 keys always present. A field the message does not state is `null`. Do not guess.
-- `quantity`: number or `null`. `unit`: `m`, `kg`, `pcs`, `rolls` or `null`; `null` if no unit is written, and always `null` when quantity is `null`.
-- Unit mapping: meter/mtr/metre -> `m`; kilo -> `kg`; piece/nag -> `pcs`; roll/than -> `rolls`.
-- `item`, `color`: lowercase English, spelling corrected (`neela` -> `blue`, `navy` -> `navy blue`).
-- `intent`: `order` (wants it sent/bought), `price_check` (asks rate/price, even if they also say "chahiye"), `availability` (asks about stock), `other` (payment, delivery, thanks; all other fields `null`).
-- The brief's example JSON has no `unit` key. I added it because the brief says to define units.
 
-### 3. Model choice
-- **Base:** [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), licence **Apache-2.0** [[FILL: confirm on the model page]]. Why: small enough for a free T4, instruction-tuned so it can follow the prompt zero-shot, so the base model is a fair opponent.
-- **Method: LoRA** (not QLoRA, not full tuning). 1.5B in fp16 is about 3 GB, so it fits on a T4 without 4-bit quantisation; full tuning would not fit comfortably and 180 examples would overfit it.
-- **Weights changed:** only LoRA adapter matrices on `q,k,v,o,gate,up,down` projections, r=16, alpha=32, dropout 0.05 -> **[[FILL]] trainable parameters** (see `results/train_log_main.json`). Base weights frozen.
-- **Hyperparameters (chosen by me):** lr 2e-4, 3 epochs, batch 8, cosine schedule, warmup 10%, max length 384, seed 42. Loss only on the JSON answer tokens. Why I chose these: [[FILL in your own words]].
-- **Same prompt for both models:** [`SYSTEM_PROMPT` in src/common.py](src/common.py). Greedy decoding, `max_new_tokens=100`, `repetition_penalty=1.0` for both.
+Every prediction contains five keys: `item`, `quantity`, `unit`, `color`, and `intent`. Missing values are represented by `null`.
 
-### 4. Failed run
-[[FILL with what REALLY happened. Pick the true one.]]
-- Which setting caused trouble: [[e.g. lr / epochs / an error message / output never stops]]
-- What I saw: [[paste the loss curve or error text; link `results/train_log_<run>.json` or the notebook cell]]
-- What I changed and why: [[...]]
-- *If nothing failed, I ran a deliberate experiment instead and I say so here:* `python src/train_lora.py --run-name lr2e-3 --lr 2e-3 --epochs 3`, then `python src/run_eval.py --adapter adapter_lr2e-3 --tag _lr2e-3`.
+## 2. Main result
 
-### 5. Evaluation
-| Model | Exact match | Invalid JSON | Missing field | Wrong value |
-|---|---|---|---|---|
-| Base Qwen2.5-1.5B-Instruct | [[FILL]]/20 | [[ ]] | [[ ]] | [[ ]] |
-| + LoRA adapter | [[FILL]]/20 | [[ ]] | [[ ]] | [[ ]] |
+**Exact match on 20 held-out messages from template families absent from training:**
 
-- Exact match (%) = 100 x fully correct records / 20. Invalid JSON, a missing or extra key, a wrong type or a wrong value scores zero. Key order and spacing are ignored. The scorer accepts JSON inside ```` ```json ```` fences (this favours the base model, which often adds them). Code: [`src/score.py`](src/score.py).
-- Raw outputs: `results/predictions_base.jsonl`, `results/predictions_adapted.jsonl`. Re-score: `python src/score.py results/predictions_base.jsonl results/predictions_adapted.jsonl`.
-- **Errors that remain:** [[FILL: look at the failures printed by score.py. Which field? Which message? Why do you think so?]]
-- **One traced failure:** input `[[message]]` -> output `[[raw output]]` -> expected `[[gold]]`. Cause: [[FILL]].
-- **Caveat:** 20 test messages means one message = 5 points. A small gap is not strong evidence.
+| Model | Exact matches | Exact-match accuracy |
+|---|---:|---:|
+| Base Qwen2.5-1.5B-Instruct | 8/20 | 40% |
+| Qwen2.5-1.5B-Instruct + LoRA | 15/20 | 75% |
+
+The LoRA-adapted model improved exact-match accuracy by **35 percentage points**, producing seven additional fully correct predictions.
+
+This is a preliminary result on a small synthetic test set, not evidence of production readiness.
+
+Raw predictions:
+- `results/predictions_base_main.jsonl`
+- `results/predictions_adapted_main.jsonl`
+- `results/scores_main.json`
+
+## 3. Dataset and annotation
+
+- **200 messages:** 50 hand-labelled examples and 150 synthetic examples.
+- **Training:** 180 examples (30 hand-labelled + 150 synthetic).
+- **Test:** 20 hand-labelled examples.
+- Synthetic messages were generated using manually designed templates and their labels were known by construction. No LLM generated the messages or their labels.
+- `src/check_labels.py` checked all 150 synthetic rows and found **0 problems**. I also manually reviewed 15 random rows.
+
+### Annotation disagreements
+
+My hand labels differed from the generator labels on three messages: `msg_096`, `msg_102`, and `msg_168`. These involved the term `thaan`: the schema maps `thaan` to `rolls`, while my hand labels had `unit: null`. I retained the hand labels rather than silently changing them. This is an annotation consistency limitation, and `msg_168` is part of the test set.
+
+See `data/handlabel_todo.csv` and `results/label_check.txt`.
+
+## 4. Data split and leakage control
+
+The split is recorded in `data/splits_manifest.json`.
+
+The 20 test messages belong to four template families: F7, F11, F12 and F13. These families do not appear in training. The split-building script checks for family overlap.
+
+The test set was kept separate from training and was not used to select hyperparameters. The result therefore measures performance on held-out template families from the same synthetic generation process; it does **not** establish generalisation to real customer conversations.
+
+## 5. Model and training
+
+**Base model:** [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache-2.0).
+
+I chose this model because it is relatively small, instruction-tuned and practical to fine-tune on a free T4 GPU.
+
+**Fine-tuning method:** LoRA using PEFT. Base model weights were frozen; only adapter parameters were trained.
+
+| Setting | Successful run |
+|---|---|
+| Learning rate | 2e-4 |
+| Epochs | 3 |
+| Batch size | 1 |
+| Maximum sequence length | 320 |
+| LoRA rank | 16 |
+| LoRA alpha | 32 |
+| LoRA dropout | 0.05 |
+| Target modules | q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj |
+| Scheduler | Cosine |
+| Warmup ratio | 0.1 |
+| Seed | 42 |
+| Precision | FP16 |
+| Trainable parameters | 18,464,768 (about 1.182% of total parameters) |
+
+The first attempt with batch size 8 ran out of GPU memory. I reran training with batch size 1 and maximum sequence length 320. The successful run completed 540 steps across three epochs, with final training loss **0.02884**.
+
+The training code masks the prompt tokens from the loss, so loss is calculated on the JSON answer tokens.
+
+### Runtime environment
+
+Successful run environment:
+- GPU: NVIDIA T4
+- Python: 3.13.16
+- PyTorch: 2.14.1
+- Transformers: 4.57.6
+- PEFT: 0.22.0
+- Accelerate: 1.16.0
+
+## 6. Evaluation
+
+Evaluation used the same 20 held-out test examples for both models.
+
+| Metric | Base model | LoRA-adapted |
+|---|---:|---:|
+| Exact match | 40% | 75% |
+| Item accuracy | 75% | 100% |
+| Quantity accuracy | 100% | 100% |
+| Unit accuracy | 75% | 95% |
+| Color accuracy | 75% | 95% |
+| Intent accuracy | 85% | 80% |
+
+The fine-tuned model improved item, unit and color extraction. Intent accuracy decreased from 85% to 80%, showing that the overall exact-match improvement did not mean every field improved.
+
+### Errors that remain
+
+The adapted model made five non-exact predictions:
+
+- `msg_006`: classified a price question as `order`.
+- `msg_019`: missed the colour `orange`.
+- `msg_124`: classified a price question as `order`.
+- `msg_155`: classified a price question as `order`.
+- `msg_168`: classified a price question as `order` and predicted `rolls` where the hand label says `null`.
+
+Four of the five errors involve intent classification. This suggests that distinguishing price enquiries from actual orders remains a weakness.
+
+### Example error analysis
+
+Input:
+`10 roll viscos kitne ka paedga 🙏`
+
+The base model predicted the item as `visco`, while the adapted model correctly normalized it to `viscose`. However, the adapted model still predicted `order` instead of the expected `price_check`.
+
+This illustrates an improvement in noisy item-name normalization alongside a remaining intent-classification error.
+
+Because the test set contains only 20 examples, each example changes exact-match accuracy by five percentage points. The result should be interpreted cautiously.
+
+## 7. Research and experimentation log
+
+1. Created a fixed JSON schema for item, quantity, unit, color and intent.
+2. Prepared 50 hand-labelled messages and 150 synthetic messages.
+3. Checked synthetic labels and reviewed a sample manually.
+4. Built a split with 180 training examples and 20 held-out examples from unseen template families.
+5. Evaluated the base instruction model.
+6. Attempted training with batch size 8; the run encountered GPU out-of-memory.
+7. Reduced batch size to 1 and maximum sequence length to 320.
+8. Completed three epochs of LoRA fine-tuning.
+9. Evaluated the adapted model on the same held-out test set.
+10. Compared exact match and field-level accuracy and inspected remaining errors.
+
+## 8. Limitations and next experiments
+
+- The dataset is small and synthetic; real business conversations may contain language patterns not represented here.
+- Unseen template families are not the same as unseen real-world language.
+- Three hand-label disagreements show that annotation rules need stricter consistency.
+- Intent classification remains the main weakness in the adapted model.
+- The 20-example test set is too small for a strong generalisation claim.
+
+Useful next experiments would include collecting consented real-world examples, improving annotation guidelines, expanding the held-out test set, and evaluating more examples specifically designed to distinguish `price_check` from `order`.
+
+## 9. Reproducibility
+
+Clone the repository:
+
+```bash
+git clone https://github.com/vrushalishrianantsavant23-cmyk/jargon-slayer-slm.git
+cd jargon-slayer-slm
+pip install -r requirements.txt
+```
+
+Train the adapter:
+
+```bash
+python src/train_lora.py --run-name main --batch 1 --max-len 320
+```
+
+Run evaluation:
+
+```bash
+python src/run_eval.py --adapter adapter --tag _main
+```
+
+The repository includes the data splits, training and evaluation scripts, saved LoRA adapter, predictions and training/evaluation logs.
+
+## 10. Work and assistance disclosure
+
+I prepared and reviewed the hand-labelled examples, examined annotation disagreements, made the training configuration decisions, ran the training and evaluation experiments, and analysed the model's errors. AI assistance was used for boilerplate coding support; I reviewed and ran the project code and report claims against the experiment outputs.
 
 ---
 
-## AI assistance
-- **Tool:** Claude (Anthropic). It drafted the boilerplate: `src/make_data.py`, `check_labels.py`, `build_splits.py`, `train_lora.py`, `run_eval.py`, `score.py`, `infer.py`, the Colab notebook and the README skeleton.
-- **What I did myself:** [[FILL: e.g. hand-labelled 50 messages, read every disagreement, picked/changed hyperparameters, ran training and evaluation, wrote the conclusion]].
-- **One decision I made, with the evidence I checked:** [[FILL: e.g. "I changed X because Y; evidence: link"]].
-
-## Reproduce
-```bash
-git clone https://github.com/[[YOUR_GITHUB_USERNAME]]/jargon-slayer-slm && cd jargon-slayer-slm
-pip install -r requirements.txt                      # on a Colab T4
-python src/make_data.py --seed 42                    # (already run; regenerates data/)
-python src/build_splits.py                           # needs my filled data/handlabel_todo.csv
-python src/check_labels.py
-python src/train_lora.py --run-name main             # saves adapter/
-python src/run_eval.py                               # base vs adapted, writes results/
-python src/infer.py "bhai 500m poly cotton blue chahiye kal tak, rate kya hai?" --compare
-```
-Or open [`notebooks/colab_run.ipynb`](notebooks/colab_run.ipynb) in Colab (T4 runtime). The trained adapter is in [`adapter/`](adapter/) (about 37 MB, fp16) and loads with `PeftModel.from_pretrained(base, "adapter")`.
-
-## Repo map
-`src/` code | `data/` splits, hand labels, manifest | `adapter/` LoRA adapter | `results/` predictions, scores, training log | `notebooks/` Colab run | Report PDF: [[link]] | Loom: [[link]]
+**Project:** Jargon Slayer SLM  
+**Base model:** Qwen2.5-1.5B-Instruct  
+**Fine-tuning:** LoRA  
+**Primary evaluation:** Exact match on 20 held-out examples

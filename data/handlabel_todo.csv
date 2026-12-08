@@ -1,51 +1,51 @@
 id,message,item,quantity,unit,color,intent
-msg_005,Hello bhai jorjet narangi ka bhav btaao,,,,,
-msg_006,hello bhai 50 kg rayon maroon kitne ka padega,,,,,
-msg_008,10rolls polyester grey chahiye pls,,,,,
-msg_012,"boss oder karna hai - nylon, 300m ??",,,,,
-msg_015,Georgete blue 100pcs dispatch kar dena plaese ??,,,,,
-msg_019,boss kya crepe ready hai narangi mein,,,,,
-msg_027,"bhaiya order kana hai - silk, orange pls",,,,,
-msg_035,hello bhai kya crape ready hai blck mein,,,,,
-msg_038,hello bhai gulabi velvet available hai? 10kgs chahiye,,,,,
-msg_045,sir rate? 50piece courdroy orange 🙏,,,,,
-msg_047,greay nylon available hai? ??,,,,,
-msg_051,hello bhai payment kab tak karna hai pls,,,,,
-msg_054,bhai cotten narangi ka bhav batao,,,,,
-msg_055,sir 150 m cottan maroon bhej do,,,,,
-msg_058,"boss odrer kanra hai - poly ester, redd, 24pcs ??",,,,,
-msg_061,BHAIYA 50KILO SILKK GREY BHEJ DO AAJ HI ??,,,,,
-msg_062,ji jorjet black kitne ka padega ??,,,,,
-msg_065,viscose stock mein hai kya 🙏,,,,,
-msg_070,polyster pink ka rate kya hai 24pcs ke liye plz,,,,,
-msg_076,BHAI 24 PCS CHIFFON GREEN CHAHIYE AAJ HI,,,,,
-msg_081,"sir 300 metre denim maroon chahiye jaldi, rate kya hai? plz",,,,,
-msg_082,hello bhai pink poly cotton available hai?,,,,,
-msg_083,"boss 100 mtr crape chahiye, rate kya hai? pls",,,,,
-msg_092,"satin maroon chahiye kal tak, rate kya hai? plz",,,,,
-msg_094,sir address bhejo,,,,,
-msg_096,sir biscose orenge ka rate kya hai 1 thaan ke liye 🙏,,,,,
-msg_101,ji transport ka number do,,,,,
-msg_102,raion pinkk 10 thaan dispatch kar dena please 🙏,,,,,
-msg_108,hello bhai kya georget raedy hai red mein plz,,,,,
-msg_109,"order karna hai - poly cotton, gray, 24",,,,,
-msg_119,bhaiya chiffon green 5 kg dispatch kar dena please,,,,,
-msg_121,BHAI BILL KA PHOTO BHEJ DENA ??,,,,,
-msg_124,ji 300 metre denam pinkk kitne ka paega 🙏,,,,,
-msg_125,ji polyester redd stcok mein hai kya plz,,,,,
-msg_127,bhai rayon navy blue chahiye aaj hi plz,,,,,
-msg_141,"hello bhai order krna hai - sillk, 24 pcs pls",,,,,
-msg_148,bhaiya kya velvet raedy hai bluee mein 50kg 🙏,,,,,
-msg_152,bhai nylon kala ka rate kya hai 50 pcs ke liye pls,,,,,
-msg_155,10 roll viscos kitne ka paedga 🙏,,,,,
-msg_156,bhaiya 5 chiffon green bhej do urgent,,,,,
-msg_161,"boss order karna hai - velwet, laal, 5 roll plz",,,,,
-msg_162,boss transport ka number do,,,,,
-msg_163,rate? 2 roll denimm grean,,,,,
-msg_164,rate? 5roll vicose orange ??,,,,,
-msg_165,LINAN LAL STOCK MEIN HAI KYA ??,,,,,
-msg_168,BHAI 5 THAN LINEN KITNE KA PADEGA,,,,,
-msg_178,ji maal mil gaya ok 🙏,,,,,
-msg_181,rayon grey ka bhav baato 600 m,,,,,
-msg_195,bhai godown kitne baje tak khula hai,,,,,
-msg_197,kya cotton rady hai blck mein 24 pcs,,,,,
+msg_005,Hello bhai jorjet narangi ka bhav btaao,georgette,null,null,orange,price_check
+msg_006,hello bhai 50 kg rayon maroon kitne ka padega,rayon,50,kg,maroon,price_check
+msg_008,10rolls polyester grey chahiye pls,polyester,10,rolls,grey,order
+msg_012,"boss oder karna hai - nylon, 300m ??",nylon,300,m,null,order
+msg_015,Georgete blue 100pcs dispatch kar dena plaese ??,georgette,100,pcs,blue,order
+msg_019,boss kya crepe ready hai narangi mein,crepe,null,null,orange,availability
+msg_027,"bhaiya order kana hai - silk, orange pls",silk,null,null,orange,order
+msg_035,hello bhai kya crape ready hai blck mein,crepe,null,null,black,availability
+msg_038,hello bhai gulabi velvet available hai? 10kgs chahiye,velvet,10,kg,pink,availability
+msg_045,sir rate? 50piece courdroy orange 馃檹,corduroy,50,pcs,orange,price_check
+msg_047,greay nylon available hai? ??,nylon,null,null,grey,availability
+msg_051,hello bhai payment kab tak karna hai pls,null,null,null,null,other
+msg_054,bhai cotten narangi ka bhav batao,cotton,null,null,orange,price_check
+msg_055,sir 150 m cottan maroon bhej do,cotton,150,m,maroon,order
+msg_058,"boss odrer kanra hai - poly ester, redd, 24pcs ??",polyester,24,pcs,red,order
+msg_061,BHAIYA 50KILO SILKK GREY BHEJ DO AAJ HI ??,silk,50,kg,grey,order
+msg_062,ji jorjet black kitne ka padega ??,georgette,null,null,black,price_check
+msg_065,viscose stock mein hai kya 馃檹,viscose,null,null,null,availability
+msg_070,polyster pink ka rate kya hai 24pcs ke liye plz,polyester,24,pcs,pink,price_check
+msg_076,BHAI 24 PCS CHIFFON GREEN CHAHIYE AAJ HI,chiffon,24,pcs,green,order
+msg_081,"sir 300 metre denim maroon chahiye jaldi, rate kya hai? plz",denim,300,m,maroon,price_check
+msg_082,hello bhai pink poly cotton available hai?,poly cotton,null,null,pink,availability
+msg_083,"boss 100 mtr crape chahiye, rate kya hai? pls",crepe,100,m,null,price_check
+msg_092,"satin maroon chahiye kal tak, rate kya hai? plz",satin,null,null,maroon,price_check
+msg_094,sir address bhejo,null,null,null,null,other
+msg_096,sir biscose orenge ka rate kya hai 1 thaan ke liye 馃檹,viscose,1,null,orange,price_check
+msg_101,ji transport ka number do,null,null,null,null,other
+msg_102,raion pinkk 10 thaan dispatch kar dena please 馃檹,rayon,10,null,pink,order
+msg_108,hello bhai kya georget raedy hai red mein plz,georgette,null,null,red,availability
+msg_109,"order karna hai - poly cotton, gray, 24",poly cotton,24,null,grey,order
+msg_119,bhaiya chiffon green 5 kg dispatch kar dena please,chiffon,5,kg,green,order
+msg_121,BHAI BILL KA PHOTO BHEJ DENA ??,null,null,null,null,other
+msg_124,ji 300 metre denam pinkk kitne ka paega 馃檹,denim,300,m,pink,price_check
+msg_125,ji polyester redd stcok mein hai kya plz,polyester,null,null,red,availability
+msg_127,bhai rayon navy blue chahiye aaj hi plz,rayon,null,null,navy blue,order
+msg_141,"hello bhai order krna hai - sillk, 24 pcs pls",silk,24,pcs,null,order
+msg_148,bhaiya kya velvet raedy hai bluee mein 50kg 馃檹,velvet,50,kg,blue,availability
+msg_152,bhai nylon kala ka rate kya hai 50 pcs ke liye pls,nylon,50,pcs,black,price_check
+msg_155,10 roll viscos kitne ka paedga 馃檹,viscose,10,rolls,null,price_check
+msg_156,bhaiya 5 chiffon green bhej do urgent,chiffon,5,null,green,order
+msg_161,"boss order karna hai - velwet, laal, 5 roll plz",velvet,5,rolls,red,order
+msg_162,boss transport ka number do,null,null,null,null,other
+msg_163,rate? 2 roll denimm grean,denim,2,rolls,green,price_check
+msg_164,rate? 5roll vicose orange ??,viscose,5,rolls,orange,price_check
+msg_165,LINAN LAL STOCK MEIN HAI KYA ??,linen,null,null,red,availability
+msg_168,BHAI 5 THAN LINEN KITNE KA PADEGA,linen,5,null,null,price_check
+msg_178,ji maal mil gaya ok 馃檹,null,null,null,null,other
+msg_181,rayon grey ka bhav baato 600 m,rayon,600,m,grey,price_check
+msg_195,bhai godown kitne baje tak khula hai,null,null,null,null,other
+msg_197,kya cotton rady hai blck mein 24 pcs,cotton,24,pcs,black,availability

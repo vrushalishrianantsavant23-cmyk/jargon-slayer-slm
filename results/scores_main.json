@@ -301,18 +301,18 @@
   {
     "file": "results/predictions_adapted_main.jsonl",
     "n": 20,
-    "correct": 15,
-    "exact_match_pct": 75.0,
+    "correct": 18,
+    "exact_match_pct": 90.0,
     "per_field_pct": {
-      "item": 100.0,
+      "item": 95.0,
       "quantity": 100.0,
       "unit": 95.0,
-      "color": 95.0,
-      "intent": 80.0
+      "color": 100.0,
+      "intent": 95.0
     },
     "outcomes": {
-      "wrong_value": 5,
-      "ok": 15
+      "ok": 18,
+      "wrong_value": 2
     },
     "details": [
       {
@@ -325,9 +325,9 @@
           "color": "maroon",
           "intent": "price_check"
         },
-        "raw_output": "{\"item\": \"rayon\", \"quantity\": 50, \"unit\": \"kg\", \"color\": \"maroon\", \"intent\": \"order\"}",
-        "correct": false,
-        "reason": "wrong_value"
+        "raw_output": "{\"item\": \"rayon\", \"quantity\": 50, \"unit\": \"kg\", \"color\": \"maroon\", \"intent\": \"price_check\"}",
+        "correct": true,
+        "reason": "ok"
       },
       {
         "id": "msg_012",
@@ -353,9 +353,9 @@
           "color": "orange",
           "intent": "availability"
         },
-        "raw_output": "{\"item\": \"crepe\", \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"availability\"}",
-        "correct": false,
-        "reason": "wrong_value"
+        "raw_output": "{\"item\": \"crepe\", \"quantity\": null, \"unit\": null, \"color\": \"orange\", \"intent\": \"availability\"}",
+        "correct": true,
+        "reason": "ok"
       },
       {
         "id": "msg_027",
@@ -395,9 +395,9 @@
           "color": "red",
           "intent": "order"
         },
-        "raw_output": "{\"item\": \"polyester\", \"quantity\": 24, \"unit\": \"pcs\", \"color\": \"red\", \"intent\": \"order\"}",
-        "correct": true,
-        "reason": "ok"
+        "raw_output": "{\"item\": \"kani\", \"quantity\": 24, \"unit\": \"pcs\", \"color\": \"red\", \"intent\": \"order\"}",
+        "correct": false,
+        "reason": "wrong_value"
       },
       {
         "id": "msg_062",
@@ -479,9 +479,9 @@
           "color": "pink",
           "intent": "price_check"
         },
-        "raw_output": "{\"item\": \"denim\", \"quantity\": 300, \"unit\": \"m\", \"color\": \"pink\", \"intent\": \"order\"}",
-        "correct": false,
-        "reason": "wrong_value"
+        "raw_output": "{\"item\": \"denim\", \"quantity\": 300, \"unit\": \"m\", \"color\": \"pink\", \"intent\": \"price_check\"}",
+        "correct": true,
+        "reason": "ok"
       },
       {
         "id": "msg_141",
@@ -521,9 +521,9 @@
           "color": null,
           "intent": "price_check"
         },
-        "raw_output": "{\"item\": \"viscose\", \"quantity\": 10, \"unit\": \"rolls\", \"color\": null, \"intent\": \"order\"}",
-        "correct": false,
-        "reason": "wrong_value"
+        "raw_output": "{\"item\": \"viscose\", \"quantity\": 10, \"unit\": \"rolls\", \"color\": null, \"intent\": \"price_check\"}",
+        "correct": true,
+        "reason": "ok"
       },
       {
         "id": "msg_161",

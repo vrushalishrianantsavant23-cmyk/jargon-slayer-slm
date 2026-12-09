@@ -193,7 +193,7 @@ I prepared and reviewed the hand-labelled examples, examined annotation disagree
 
 ---
 
-**Project:** Jargon Slayer SLM  
-**Base model:** Qwen2.5-1.5B-Instruct  
-**Fine-tuning:** LoRA  
+**Project:** Jargon Slayer SLM
+**Base model:** Qwen2.5-1.5B-Instruct
+**Fine-tuning:** LoRA
 **Primary evaluation:** Exact match on 20 held-out examples
